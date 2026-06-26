@@ -18,12 +18,14 @@ const ProfileForm = () => {
 
   const ProfileSchema = Yup.object().shape({
     firstName: Yup.string().required("Name is required"),
+     username: Yup.string().required("username is required"),
     about: Yup.string().required("About is required"),
     avatar: Yup.string().required("Avatar is required").nullable(true),
   });
 
   const defaultValues = {
     firstName: user?.firstName,
+    firstName: user?.username,
     about: user?.about,
     avatar: `https://${S3_BUCKET_NAME}.s3.${AWS_S3_REGION}.amazonaws.com/${user?.avatar}`,
   };
@@ -83,9 +85,13 @@ const ProfileForm = () => {
         <RHFUploadAvatar name="avatar" maxSize={3145728} onDrop={handleDrop} />
 
         <RHFTextField
-          helperText={"This name is visible to your contacts"}
           name="firstName"
           label="First Name"
+        />
+         <RHFTextField
+          helperText={"This name is visible to your contacts"}
+          name="username"
+          label="User Name"
         />
         <RHFTextField multiline rows={4} name="about" label="About" />
 

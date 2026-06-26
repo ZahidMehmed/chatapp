@@ -62,11 +62,11 @@ export function NewPassword(formValues) {
       .then(function (response) {
         console.log(response);
         dispatch(
-            slice.actions.logIn({
-              isLoggedIn: true,
-              token: response.data.token,
-            })
-          );
+          slice.actions.logIn({
+            isLoggedIn: true,
+            token: response.data.token,
+          })
+        );
         dispatch(
           showSnackbar({ severity: "success", message: response.data.message })
         );
@@ -130,24 +130,31 @@ export function LoginUser(formValues) {
     );
 
     try {
-      const response = await axios.post("http://localhost:400/users/login", 
-        { ...formValues,},
-        {  headers: {"Content-Type": "application/json",},}
+      const response = await axios.post(
+        "https://yogurt-cornfield-blabber.ngrok-free.dev/users/login",
+        { ...formValues },
+        { headers: { "Content-Type": "application/json" } }
       );
 
-      console.log(response);
-
+      console.log("Full Backend Response:", response.data);
+      if (response?.data?.user && response?.data?.token) {
+        localStorage.setItem("user", JSON.stringify(response.data.user));
+        localStorage.setItem("token", JSON.stringify(response.data.token));
+      } else {
+        console.warn(
+          "API succeeded, but 'user' or 'token' keys are missing from the response data object."
+        );
+      }
       dispatch(
         slice.actions.logIn({
           isLoggedIn: true,
           token: response.data.token,
-          user_id: response.data.user_id,
+          user_id: response.data.user,
         })
       );
 
-      localStorage.setItem("user", JSON.stringify(response?.data?.user))
-            localStorage.setItem("token", JSON.stringify(response?.data?.token))
-
+      localStorage.setItem("user", JSON.stringify(response?.data?.user));
+      localStorage.setItem("token", JSON.stringify(response?.data?.token));
 
       dispatch(
         showSnackbar({
@@ -260,7 +267,6 @@ export function VerifyEmail(formValues) {
             token: response.data.token,
           })
         );
-
 
         dispatch(
           showSnackbar({ severity: "success", message: response.data.message })

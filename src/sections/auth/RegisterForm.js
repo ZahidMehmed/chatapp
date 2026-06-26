@@ -7,12 +7,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
 // @mui
-import {
-  Stack,
-  Alert,
-  IconButton,
-  InputAdornment,
-} from "@mui/material";
+import { Stack, Alert, IconButton, InputAdornment } from "@mui/material";
 import { LoadingButton } from "@mui/lab";
 import { useNavigate } from "react-router-dom";
 // components
@@ -22,7 +17,7 @@ import { Eye, EyeSlash } from "phosphor-react";
 export default function AuthRegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-const Navigate = useNavigate()
+  const Navigate = useNavigate();
   const RegisterSchema = Yup.object().shape({
     firstName: Yup.string().required("First name required"),
     lastName: Yup.string().required("Last name required"),
@@ -44,37 +39,30 @@ const Navigate = useNavigate()
     defaultValues,
   });
 
-  const {
-    reset,
-    setError,
-    handleSubmit,
-  } = methods;
+  const { reset, setError, handleSubmit } = methods;
 
   const onSubmit = async (data) => {
     try {
-      setIsLoading(true)
+      setIsLoading(true);
       // API payload
- const formData = new FormData();
-    formData.append("firstName", data.firstName);
-    formData.append("lastName", data.lastName);
-    formData.append("email", data.email);
-    formData.append("Password", data.Password);
-      // POST API call
-      console.log(formData)
+      const formData = new FormData();
+      formData.append("firstName", data.firstName);
+      formData.append("lastName", data.lastName);
+      formData.append("email", data.email);
+      formData.append("Password", data.Password);
+      // POST API call /users/login
+      console.log(formData);
       const response = await axios.post(
-        `http://localhost:400/users/createUser`,
+        `https://yogurt-cornfield-blabber.ngrok-free.dev/users/createUser`,
         formData
       );
-          console.log("Register Success:", response.data);
+      console.log("Register Success:", response.data);
       // Optional: form reset after success
-if (response.data==200||201) {
-localStorage.setItem("user", JSON.stringify(response?.data.user));
-Navigate(`/app`)
-}
-  
-else{
-
-}
+      if (response.data == 200 || 201) {
+        localStorage.setItem("user", JSON.stringify(response?.data.user));
+        Navigate(`/app`);
+      } else {
+      }
       reset();
       // Optional: success alert in console or you can show snackbar
     } catch (error) {
